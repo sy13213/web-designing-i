@@ -1,0 +1,77 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Nested Tables</title>
+
+    <style>
+        .table-wrap {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        table {
+            border-collapse: collapse;
+            width: 100%;
+            min-width: 420px;
+        }
+
+        th, td {
+            border: 1px solid black;
+            padding: 10px;
+            text-align: left;
+        }
+    </style>
+
+</head>
+<body>
+
+    <h1>Department Details</h1>
+
+    <div class="table-wrap">
+
+        <table>
+
+            <tr>
+                <th>Department</th>
+                <th>Courses and Seats</th>
+            </tr>
+
+            <tr>
+                <td>Computer Science</td>
+
+                <td>
+
+                    <table>
+
+                        <tr>
+                            <th>Course</th>
+                            <th>Seats</th>
+                        </tr>
+
+                        <tr>
+                            <td>B.Tech CSE</td>
+                            <td>60</td>
+                        </tr>
+
+                        <tr>
+                            <td>B.Tech AI</td>
+                            <td>30</td>
+                        </tr>
+
+                    </table>
+
+                </td>
+            </tr>
+
+            <tr>
+                <td>Mechanical</td>
+                <td>B.Tech ME - 60 Seats</td>
+            </tr>
+
+        </table>
+
+    </div>
+
+</body>
+</html>
