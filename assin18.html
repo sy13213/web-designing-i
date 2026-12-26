@@ -1,0 +1,150 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Student Admission Form</title>
+
+    <style>
+
+        body {
+            font-family: Arial;
+            background-color: lightgray;
+            margin: 20px;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: auto;
+            background-color: white;
+            padding: 25px;
+            border-radius: 10px;
+        }
+
+        h1 {
+            text-align: center;
+            color: navy;
+        }
+
+        label {
+            display: block;
+            margin-top: 12px;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 8px;
+            margin-top: 5px;
+            box-sizing: border-box;
+        }
+
+        button {
+            margin-top: 15px;
+            padding: 10px 20px;
+            background-color: navy;
+            color: white;
+            border: none;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <main class="container">
+
+        <h1>Student Admission Form</h1>
+
+        <p>Please fill your details for admission.</p>
+
+        <form action="#" method="get">
+
+            <label for="student">Student Name:</label>
+            <input type="text"
+                   id="student"
+                   name="student"
+                   required
+                   minlength="3">
+
+            <label for="email">Email Address:</label>
+            <input type="email"
+                   id="email"
+                   name="email"
+                   required>
+
+            <label for="mobile">Mobile Number:</label>
+            <input type="tel"
+                   id="mobile"
+                   name="mobile"
+                   pattern="[0-9]{10}"
+                   required>
+
+            <label for="birth">Date of Birth:</label>
+            <input type="date"
+                   id="birth"
+                   name="birth"
+                   required>
+
+            <label for="course">Select Course:</label>
+
+            <select id="course" name="course" required>
+
+                <option value="">Choose Course</option>
+                <option>B.Tech Computer Science</option>
+                <option>B.Tech Mechanical</option>
+                <option>B.Tech Electrical</option>
+
+            </select>
+
+            <label>Gender:</label>
+
+            <input type="radio"
+                   id="male"
+                   name="gender"
+                   value="Male"
+                   required
+                   style="width:auto;">
+
+            <label for="male">Male</label>
+
+            <input type="radio"
+                   id="female"
+                   name="gender"
+                   value="Female"
+                   style="width:auto;">
+
+            <label for="female">Female</label>
+
+            <input type="radio"
+                   id="other"
+                   name="gender"
+                   value="Other"
+                   style="width:auto;">
+
+            <label for="other">Other</label>
+
+            <label for="address">Address:</label>
+
+            <textarea id="address"
+                      name="address"
+                      rows="3"
+                      required>
+            </textarea>
+
+            <button type="submit">Apply Now</button>
+
+            <button type="reset">Clear Form</button>
+
+        </form>
+
+    </main>
+
+</body>
+</html>
