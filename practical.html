@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hotel Booking Form</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background-color: #f4f7f6;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+
+        .booking-container {
+            background-color: #ffffff;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            width: 100%;
+            max-width: 400px;
+        }
+
+        h2 {
+            text-align: center;
+            color: #333;
+            margin-top: 0;
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 6px;
+            font-weight: bold;
+            color: #444;
+            font-size: 14px;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        input[type="number"] {
+            width: 100%;
+            padding: 10px;
+            border: 2px solid #ccc;
+            border-radius: 4px;
+            font-size: 14px;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+
+        /* Validation Border Colors */
+        input.valid {
+            border-color: #28a745; /* Green border */
+        }
+
+        input.invalid {
+            border-color: #dc3545; /* Red border */
+        }
+
+        /* Error Message Styling using display */
+        .error-msg {
+            color: #dc3545;
+            font-size: 12px;
+            margin-top: 5px;
+            display: none; /* Hidden by default */
+        }
+
+        .checkbox-group {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .checkbox-group label {
+            margin-bottom: 0;
+            font-weight: normal;
+            cursor: pointer;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+        button:hover {
+            background-color: #0056b3;
+        }
+    </style>
+</head>
+<body>
+
+<div class="booking-container">
+    <h2>Hotel Booking</h2>
+    <form id="bookingForm" novalidate>
+        
+        <!-- Guest Name -->
+        <div class="form-group">
+            <label for="guestName">Guest Name</label>
+            <input type="text" id="guestName" placeholder="Enter your name">
+            <span class="error-msg" id="nameError">Name must be between 3 and 20 characters.</span>
+        </div>
+
+        <!-- Email Address -->
+        <div class="form-group">
+            <label for="email">Email Address</label>
+            <input type="email" id="email" placeholder="Enter your email">
+            <span class="error-msg" id="emailError">Please enter a valid email address.</span>
+        </div>
+
+        <!-- Phone Number -->
+        <div class="form-group">
+            <label for="phone">Phone Number (6 digits)</label>
+            <input type="text" id="phone" placeholder="e.g. 123456">
+            <span class="error-msg" id="phoneError">Phone number must be exactly 6 digits.</span>
+        </div>
+
+        <!-- Number of Guests -->
+        <div class="form-group">
+            <label for="guests">Number of Guests (1 to 4)</label>
+            <input type="number" id="guests" placeholder="Enter number of guests">
+            <span class="error-msg" id="guestsError">Number of guests must be between 1 and 4.</span>
+        </div>
+
+        <!-- Booking Rules Checkbox -->
+        <div class="form-group">
+            <div class="checkbox-group">
+                <input type="checkbox" id="rules">
+                <label for="rules">I agree to the hotel booking rules</label>
+            </div>
+            <span class="error-msg" id="rulesError">You must agree to the booking rules.</span>
+        </div>
+
+        <button type="submit">Book Now</button>
+    </form>
+</div>
+
+<script>
+    const form = document.getElementById('bookingForm');
+
+    const guestName = document.getElementById('guestName');
+    const email = document.getElementById('email');
+    const phone = document.getElementById('phone');
+    const guests = document.getElementById('guests');
+    const rules = document.getElementById('rules');
+
+    const nameError = document.getElementById('nameError');
+    const emailError = document.getElementById('emailError');
+    const phoneError = document.getElementById('phoneError');
+    const guestsError = document.getElementById('guestsError');
+    const rulesError = document.getElementById('rulesError');
+
+    // Helper function to update UI
+    function setStatus(input, errorSpan, isValid) {
+        if (isValid) {
+            input.classList.remove('invalid');
+            input.classList.add('valid');
+            errorSpan.style.display = 'none';
+        } else {
+            input.classList.remove('valid');
+            input.classList.add('invalid');
+            errorSpan.style.display = 'block';
+        }
+    }
+
+    // Individual Validation Functions
+    function validateName() {
+        const val = guestName.value.trim();
+        const isValid = val.length >= 3 && val.length <= 20;
+        setStatus(guestName, nameError, isValid);
+        return isValid;
+    }
+
+    function validateEmail() {
+        const val = email.value.trim();
+        // Standard email regex check alongside HTML5 type="email"
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        const isValid = emailRegex.test(val);
+        setStatus(email, emailError, isValid);
+        return isValid;
+    }
+
+    function validatePhone() {
+        const val = phone.value.trim();
+        // Regex for exactly 6 digits
+        const phoneRegex = /^\d{6}$/;
+        const isValid = phoneRegex.test(val);
+        setStatus(phone, phoneError, isValid);
+        return isValid;
+    }
+
+    function validateGuests() {
+        const val = Number(guests.value);
+        const isValid = guests.value !== '' && Number.isInteger(val) && val >= 1 && val <= 4;
+        setStatus(guests, guestsError, isValid);
+        return isValid;
+    }
+
+    function validateRules() {
+        const isValid = rules.checked;
+        rulesError.style.display = isValid ? 'none' : 'block';
+        return isValid;
+    }
+
+    // Real-time validation as the user types or interacts
+    guestName.addEventListener('input', validateName);
+    email.addEventListener('input', validateEmail);
+    phone.addEventListener('input', validatePhone);
+    guests.addEventListener('input', validateGuests);
+    rules.addEventListener('change', validateRules);
+
+    // Final check on form submission
+    form.addEventListener('submit', function(event) {
+        event.preventDefault(); // Prevent page reload
+
+        const isNameValid = validateName();
+        const isEmailValid = validateEmail();
+        const isPhoneValid = validatePhone();
+        const isGuestsValid = validateGuests();
+        const isRulesValid = validateRules();
+
+        if (isNameValid && isEmailValid && isPhoneValid && isGuestsValid && isRulesValid) {
+            alert('Booking Successful!');
+            form.reset();
+            // Remove green borders after reset
+            document.querySelectorAll('input').forEach(input => input.classList.remove('valid'));
+        }
+    });
+</script>
+
+</body>
+</html>
